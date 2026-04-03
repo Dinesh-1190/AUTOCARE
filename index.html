@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>BUBU CARWORLD — Angul's #1 Premium Car Care Studio</title>
+<meta name="description" content="BUBU CARWORLD — Angul's most trusted premium car care. Ceramic coating, PPF, detailing, dent repair & more. 5★ rated. Call 082497 07032.">
+<meta name="keywords" content="car wash Angul, ceramic coating Angul, car detailing Odisha, PPF Angul, BUBU CARWORLD, car service Angul">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="BUBU CARWORLD — Angul's #1 Premium Car Care">
+<meta property="og:description" content="Expert ceramic coating, PPF, detailing & more. 5★ rated in Angul, Odisha.">
+<meta property="og:url" content="https://bubucarworld.in">
+<link rel="canonical" href="https://bubucarworld.in">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoWash","name":"BUBU CARWORLD","address":{"@type":"PostalAddress","streetAddress":"Hemsurapada","addressLocality":"Angul","addressRegion":"Odisha","postalCode":"759122","addressCountry":"IN"},"telephone":"+918249707032","openingHours":"Mo-Su 00:00-21:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"12"}}
+</script>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- GLOBAL PARTICLES CANVAS -->
+<canvas id="gp"></canvas>
+
+<!-- SCROLL PROGRESS -->
+<div id="sb"></div>
+
+<!-- PRELOADER -->
+<div id="pl">
+  <svg class="pl-w" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="45" stroke="#c9a84c" stroke-width="2" stroke-dasharray="8 4"/>
+    <circle cx="50" cy="50" r="30" stroke="#a01818" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <circle cx="50" cy="50" r="12" fill="rgba(201,168,76,.18)" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="50" y1="5"  x2="50" y2="38" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="50" y1="62" x2="50" y2="95" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="5"  y1="50" x2="38" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="62" y1="50" x2="95" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+  </svg>
+  <div class="pl-logo">BUBU CARWORLD</div>
+  <div class="pl-sub">Angul · Odisha · Premium Auto Care</div>
+  <div class="pl-track"><div class="pl-fill"></div></div>
+  <div class="pl-pct" id="plp">0%</div>
+</div>
+
+<script>
+(function(){
+  var plEl=document.getElementById('pl');
+  var plpEl=document.getElementById('plp');
+  var pct=0;
+  var iv=setInterval(function(){
+    pct=Math.min(pct+Math.random()*5+2,99);
+    if(plpEl)plpEl.textContent=Math.floor(pct)+'%';
+  },40);
+  function dismiss(){
+    clearInterval(iv);
+    if(plpEl)plpEl.textContent='100%';
+    setTimeout(function(){
+      if(plEl)plEl.classList.add('out');
+      if(typeof AOS!=='undefined')AOS.init({duration:700,once:true,offset:55,easing:'ease-out-cubic'});
+      var bar=document.getElementById('ann');
+      var nav=document.getElementById('nav');
+      if(bar&&nav)nav.style.top=bar.offsetHeight+'px';
+    },320);
+  }
+  window.addEventListener('load',dismiss);
+  setTimeout(function(){if(plEl&&!plEl.classList.contains('out'))dismiss();},3500);
+})();
+</script>
+
+<!-- ANNOUNCEMENT BAR -->
+<!-- <div id="ann">
+  🏆 &nbsp; ANGUL'S #1 TRUSTED PREMIUM CAR CARE STUDIO &nbsp;|&nbsp;
+  OPEN DAILY · CLOSES 9 PM &nbsp;|&nbsp;
+  <a href="tel:08249707032">📞 082497 07032</a> &nbsp;|&nbsp;
+  ⭐ 5.0 GOOGLE RATED
+</div> -->
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#hero" class="nl">
+    BUBU<em>.</em>CARWORLD
+    <span class="nl-sub">Premium Auto Care · Angul</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ba">Results</a></li>
+    <li><a href="#vstatus">Track Car</a></li>
+    <li><a href="#enq">Contact</a></li>
+    <li><a href="status.html" class="nav-cta"><i class="fas fa-search"></i> Status Check</a></li>
+  </ul>
+  <button class="hmbg" id="hmbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE OVERLAY -->
+<div class="mob-ov" id="mobov"></div>
+
+<!-- MOBILE MENU -->
+<nav class="mob" id="mob">
+  <div class="mob-header">
+    <div class="mob-logo">BUBU<em>.</em>CARWORLD</div>
+  </div>
+  <div class="mob-links">
+    <a href="#about"><i class="fas fa-info-circle" style="color:var(--gold);width:18px"></i> About Us</a>
+    <a href="#services"><i class="fas fa-star" style="color:var(--gold);width:18px"></i> Our Services</a>
+    <a href="#ba"><i class="fas fa-images" style="color:var(--gold);width:18px"></i> Our Results</a>
+    <a href="#vstatus"><i class="fas fa-search" style="color:var(--gold);width:18px"></i> Track Vehicle</a>
+    <a href="#enq"><i class="fas fa-calendar-check" style="color:var(--gold);width:18px"></i> Book Service</a>
+    <a href="status.html"><i class="fas fa-car" style="color:var(--gold);width:18px"></i> Status Page</a>
+  </div>
+  <div class="mob-cta-wrap">
+    <a href="tel:08249707032" class="mob-cta"><i class="fas fa-phone"></i> &nbsp; 082497 07032</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="h-bg"></div>
+  <div class="h-glare"></div>
+  <div class="h-grid"></div>
+  <div class="h-vignette"></div>
+
+  <div class="hero-road"></div>
+  <div class="hero-car" id="heroCar">
+    <svg width="340" height="130" viewBox="0 0 340 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="170" cy="119" rx="152" ry="7" fill="rgba(0,0,0,0.55)"/>
+      <path d="M18 83 Q22 55 62 47 L118 35 Q150 23 190 29 L268 37 Q308 41 326 63 L332 83 Z" fill="#1c1c1c"/>
+      <path d="M18 83 Q22 55 62 47 L118 35 Q150 23 190 29 L268 37 Q308 41 326 63 L332 83 Z" fill="url(#bg1)"/>
+      <path d="M92 47 Q110 14 160 12 Q210 10 252 37 L92 47Z" fill="#141414"/>
+      <path d="M92 47 Q110 14 160 12 Q210 10 252 37 L92 47Z" fill="url(#rg1)"/>
+      <path d="M110 45 L122 19 Q138 11 168 13 L210 16 L242 41 Z" fill="rgba(80,150,220,0.22)" stroke="rgba(100,170,240,0.35)" stroke-width="1"/>
+      <path d="M92 45 L110 45 L122 19 Q106 17 96 31 Z" fill="rgba(70,120,180,0.18)" stroke="rgba(90,140,200,0.28)" stroke-width="1"/>
+      <line x1="171" y1="37" x2="173" y2="83" stroke="rgba(201,168,76,0.22)" stroke-width="1"/>
+      <path d="M62 71 L318 71" stroke="url(#sg1)" stroke-width="1.5" opacity="0.6"/>
+      <path d="M316 63 Q332 69 332 79 L316 81 Z" fill="#222" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <rect x="317" y="56" width="13" height="9" rx="2" fill="rgba(255,245,165,0.95)"/>
+      <rect x="310" y="53" width="22" height="15" rx="3" fill="rgba(255,245,140,0.12)" style="filter:blur(5px)"/>
+      <rect x="11" y="59" width="11" height="9" rx="2" fill="rgba(200,30,0,0.9)"/>
+      <circle cx="272" cy="96" r="25" fill="#0d0d0d" stroke="#252525" stroke-width="2"/>
+      <circle cx="272" cy="96" r="18" fill="url(#wg1)" class="wheel-rot" style="transform-origin:272px 96px"/>
+      <circle cx="272" cy="96" r="10" fill="#111" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <circle cx="272" cy="96" r="4" fill="rgba(201,168,76,0.55)"/>
+      <circle cx="70" cy="96" r="25" fill="#0d0d0d" stroke="#252525" stroke-width="2"/>
+      <circle cx="70" cy="96" r="18" fill="url(#wg2)" class="wheel-rot" style="transform-origin:70px 96px"/>
+      <circle cx="70" cy="96" r="10" fill="#111" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <circle cx="70" cy="96" r="4" fill="rgba(201,168,76,0.55)"/>
+      <line x1="120" y1="13" x2="230" y2="13" stroke="rgba(201,168,76,0.28)" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.07)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></linearGradient>
+        <linearGradient id="rg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.08)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></linearGradient>
+        <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="transparent"/><stop offset="25%" stop-color="rgba(201,168,76,0.6)"/><stop offset="75%" stop-color="rgba(201,168,76,0.6)"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+        <radialGradient id="wg1" cx="38%" cy="33%" r="65%"><stop offset="0%" stop-color="#3a3a3a"/><stop offset="100%" stop-color="#111"/></radialGradient>
+        <radialGradient id="wg2" cx="38%" cy="33%" r="65%"><stop offset="0%" stop-color="#3a3a3a"/><stop offset="100%" stop-color="#111"/></radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="h-content">
+    <div class="h-eyebrow">
+      <span class="hdot"></span>
+      Angul, Odisha's #1 Premium Car Care Studio
+    </div>
+    <h1 class="h-h1">
+      <span class="hl1">We Don't</span>
+      <span class="hl2">Just Wash Cars</span>
+      <span class="hl3">We Restore Their Glory</span>
+    </h1>
+    <p class="h-type">
+      <span id="tw"></span><span class="tc"></span>
+    </p>
+    <p class="h-desc">
+      Angul's most trusted premium car care studio. Over 1,000 vehicles transformed — from a simple wash to full ceramic coating. Your car is an investment. Protect it like one.
+    </p>
+    <div class="h-kpis">
+      <div class="kpi">
+        <div class="kpi-num">500<span style="color:var(--red3);font-size:.55em">+</span></div>
+        <div class="kpi-lbl">Happy Clients</div>
+      </div>
+      <div class="kpi-div"></div>
+      <div class="kpi">
+        <div class="kpi-num">1K<span style="color:var(--red3);font-size:.55em">+</span></div>
+        <div class="kpi-lbl">Cars Serviced</div>
+      </div>
+      <div class="kpi-div"></div>
+      <div class="kpi">
+        <div class="kpi-num">5.0<span style="color:var(--gold);font-size:.55em">★</span></div>
+        <div class="kpi-lbl">Google Rating</div>
+      </div>
+    </div>
+    <div class="h-btns">
+      <a href="#enq" class="btn-primary"><i class="fas fa-calendar-check"></i> Book My Car</a>
+      <a href="#vstatus" class="btn-outline"><i class="fas fa-search"></i> Track My Car</a>
+    </div>
+  </div>
+
+  <div class="h-strip">
+    <div class="hs-num">5.0</div>
+    <div class="hs-stars">★★★★★</div>
+    <div class="hs-lbl">Google<br>Rating</div>
+    <div class="hs-line"></div>
+    <div class="hs-city">Angul · Odisha</div>
+  </div>
+
+  <div class="h-scroll">
+    <span>Scroll</span>
+    <div class="schev"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-inner" id="mqi">
+    <span class="g">✦</span><span>Car Wash</span><span class="r">✦</span>
+    <span>Ceramic Coating</span><span class="g">✦</span>
+    <span>Paint Protection Film</span><span class="r">✦</span>
+    <span>Interior Detailing</span><span class="g">✦</span>
+    <span>Dent &amp; Scratch Repair</span><span class="r">✦</span>
+    <span>Engine Bay Clean</span><span class="g">✦</span>
+    <span>Headlight Restoration</span><span class="r">✦</span>
+    <span>Glass Coating</span><span class="g">✦</span>
+    <span>Underbody Rust Protection</span><span class="r">✦</span>
+    <span class="g">✦</span><span>Car Wash</span><span class="r">✦</span>
+    <span>Ceramic Coating</span><span class="g">✦</span>
+    <span>Paint Protection Film</span><span class="r">✦</span>
+    <span>Interior Detailing</span><span class="g">✦</span>
+    <span>Dent &amp; Scratch Repair</span><span class="r">✦</span>
+    <span>Engine Bay Clean</span><span class="g">✦</span>
+    <span>Headlight Restoration</span><span class="r">✦</span>
+    <span>Glass Coating</span><span class="g">✦</span>
+    <span>Underbody Rust Protection</span><span class="r">✦</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="aimg-wrap" data-aos="fade-right">
+    <img class="aimg"
+      src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=800&q=80&auto=format&fit=crop"
+      alt="BUBU CARWORLD Workshop — Premium Car Care Angul Odisha"
+      loading="lazy"/>
+    <div class="aimg-bdr"></div>
+    <div class="ac tl"></div><div class="ac tr"></div>
+    <div class="ac bl"></div><div class="ac br"></div>
+    <div class="a-badge"><span class="bn">5+</span><span class="bt">Years of<br>Excellence</span></div>
+  </div>
+
+  <div data-aos="fade-left" data-aos-delay="100">
+    <div class="eyebrow">Our Story</div>
+    <h2 class="sec-title">Angul's Most Trusted Car Care Business</h2>
+    <div class="sec-line"></div>
+    <p class="a-p">
+      BUBU CARWORLD was founded with a single mission — to give every car owner in Angul access to world-class premium car care. We are not just a car wash. We are a full-service automotive studio committed to quality, transparency, and results that speak for themselves.
+    </p>
+    <p class="a-p">
+      Every vehicle that enters our studio in Hemsurapada is handled with precision-grade products and expert hands. From your daily driver to your prized SUV — we deliver showroom-finish results, every single time.
+    </p>
+    <div class="a-grid">
+      <div class="a-feat">
+        <div class="af-ic">🏆</div>
+        <div><div class="af-h">5★ Google Rated</div><div class="af-p">12+ verified customer reviews reflecting true trust</div></div>
+      </div>
+      <div class="a-feat">
+        <div class="af-ic">🔬</div>
+        <div><div class="af-h">Pro-Grade Products</div><div class="af-p">Premium ceramic & coating brands — nothing less</div></div>
+      </div>
+      <div class="a-feat">
+        <div class="af-ic">🛡️</div>
+        <div><div class="af-h">100% Satisfaction</div><div class="af-p">We don't stop until you're completely happy</div></div>
+      </div>
+      <div class="a-feat">
+        <div class="af-ic">📍</div>
+        <div><div class="af-h">Angul &amp; Nearby</div><div class="af-p">Hemsurapada, Angul, Odisha 759122</div></div>
+      </div>
+    </div>
+    <a href="#enq" class="btn-primary" style="margin-top:2rem">Schedule a Visit <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SERVICES — ULTRA PREMIUM
+══════════════════════════════════════════════════════════ -->
+<section id="services">
+  <div class="svc-hdr">
+    <div class="eyebrow">What We Offer</div>
+    <h2 class="sec-title">12 Premium Services</h2>
+    <div class="sec-line" style="margin-left:auto;margin-right:auto"></div>
+    <p style="color:var(--muted);font-size:.85rem;max-width:500px;margin:.5rem auto 0;font-family:var(--fc);font-style:italic">From a swift wash to a full ceramic transformation — crafted for your car's highest glory</p>
+  </div>
+  <div class="svc-grid">
+    <div class="sc" data-aos="fade-up"><div class="sc-shine"></div><span class="scn">01</span><span class="sci">🚿</span><div class="sn">Car Wash</div><div class="sd">Basic, premium &amp; foam wash. Exterior clean, tyre dressing &amp; glass wipe.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="50"><div class="sc-shine"></div><span class="scn">02</span><span class="sci">✨</span><div class="sn">Full Car Detailing</div><div class="sd">Complete interior &amp; exterior detailing. Clay bar, polish &amp; wax finish.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="100"><div class="sc-shine"></div><span class="scn">03</span><span class="sci">💎</span><div class="sn">Ceramic Coating</div><div class="sd">Nano-ceramic permanent paint shield. Hydrophobic mirror finish that lasts years.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="150"><div class="sc-shine"></div><span class="scn">04</span><span class="sci">🛡️</span><div class="sn">Paint Protection Film</div><div class="sd">Self-healing PPF against scratches, stone chips &amp; debris. Invisible armour.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up"><div class="sc-shine"></div><span class="scn">05</span><span class="sci">🔨</span><div class="sn">Dent &amp; Scratch Repair</div><div class="sd">Paintless dent removal &amp; scratch polishing. Factory-perfect body restoration.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="50"><div class="sc-shine"></div><span class="scn">06</span><span class="sci">🪑</span><div class="sn">Interior Deep Cleaning</div><div class="sd">Seat shampoo, dashboard polish, leather conditioning &amp; full sanitization.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="100"><div class="sc-shine"></div><span class="scn">07</span><span class="sci">⚙️</span><div class="sn">Engine Bay Cleaning</div><div class="sd">Professional degreasing &amp; detailing. Remove oil, grime &amp; debris completely.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="150"><div class="sc-shine"></div><span class="scn">08</span><span class="sci">🦺</span><div class="sn">Underbody Anti-Rust</div><div class="sd">Heavy-duty underbody coating against rust, corrosion &amp; road damage.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up"><div class="sc-shine"></div><span class="scn">09</span><span class="sci">🔵</span><div class="sn">Tyre &amp; Alloy Polish</div><div class="sd">Deep-black tyre dressing &amp; alloy wheel polishing to restore factory shine.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="50"><div class="sc-shine"></div><span class="scn">10</span><span class="sci">💡</span><div class="sn">Headlight Restoration</div><div class="sd">Remove yellowing &amp; cloudiness. Restore crystal-clear visibility and looks.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="100"><div class="sc-shine"></div><span class="scn">11</span><span class="sci">🪟</span><div class="sn">Glass Treatment</div><div class="sd">Hydrophobic windshield coating for rain-repelling clarity &amp; safer driving.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+    <div class="sc" data-aos="fade-up" data-aos-delay="150"><div class="sc-shine"></div><span class="scn">12</span><span class="sci">🌿</span><div class="sn">Perfuming &amp; Sanitize</div><div class="sd">Odour elimination &amp; cabin sanitization. Premium fragrance &amp; anti-bacterial.</div><span class="sm">Enquire <i class="fas fa-arrow-right"></i></span></div>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div id="gallery-strip">
+  <div class="gi">
+    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80&auto=format&fit=crop" alt="Ceramic Coating" loading="lazy"/>
+    <div class="gi-num">01</div><div class="gi-lbl">Ceramic Coating</div>
+  </div>
+  <div class="gi">
+    <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=600&q=80&auto=format&fit=crop" alt="Car Detailing" loading="lazy"/>
+    <div class="gi-num">02</div><div class="gi-lbl">Full Detailing</div>
+  </div>
+  <div class="gi">
+    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80&auto=format&fit=crop" alt="Paint Protection" loading="lazy"/>
+    <div class="gi-num">03</div><div class="gi-lbl">Paint Protection</div>
+  </div>
+  <div class="gi">
+    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80&auto=format&fit=crop" alt="Interior Cleaning" loading="lazy"/>
+    <div class="gi-num">04</div><div class="gi-lbl">Interior Detailing</div>
+  </div>
+  <div class="gi">
+    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80&auto=format&fit=crop" alt="Luxury Car" loading="lazy"/>
+    <div class="gi-num">05</div><div class="gi-lbl">Premium Wash</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stat-grid">
+    <div class="st" data-aos="fade-up"><div class="st-num" data-target="500">0<span class="st-suf">+</span></div><div class="st-lbl">Happy Clients</div></div>
+    <div class="st" data-aos="fade-up" data-aos-delay="80"><div class="st-num" data-target="1000">0<span class="st-suf">+</span></div><div class="st-lbl">Cars Serviced</div></div>
+    <div class="st" data-aos="fade-up" data-aos-delay="160"><div class="st-num" data-target="5">0<span class="st-suf">+</span></div><div class="st-lbl">Years of Excellence</div></div>
+    <div class="st" data-aos="fade-up" data-aos-delay="240"><div class="st-num" data-target="12">0</div><div class="st-lbl">Premium Services</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="hiw">
+  <div class="sec-ctr" data-aos="fade-up">
+    <div class="eyebrow">Simple Process</div>
+    <h2 class="sec-title">Book in 4 Easy Steps</h2>
+    <div class="sec-line"></div>
+    <p style="color:var(--muted);font-size:.85rem;max-width:480px;margin:0 auto;font-family:var(--fc);font-style:italic">Transparent, hassle-free booking — from your first call to collecting your car</p>
+  </div>
+  <div class="hiw-grid">
+    <div class="hiw-step" data-aos="fade-up"><div class="step-c"><span>01</span></div><span class="step-ico">📞</span><div class="step-h">Call or Enquire</div><p class="step-p">Fill the service form or call us. Tell us your vehicle and what you need.</p></div>
+    <div class="hiw-step" data-aos="fade-up" data-aos-delay="100"><div class="step-c"><span>02</span></div><span class="step-ico">📅</span><div class="step-h">Book Appointment</div><p class="step-p">Choose your slot. We work by appointment — your car gets our full attention.</p></div>
+    <div class="hiw-step" data-aos="fade-up" data-aos-delay="200"><div class="step-c"><span>03</span></div><span class="step-ico">🔧</span><div class="step-h">We Handle It All</div><p class="step-p">Drive in. Our experts take over &amp; send you live WhatsApp status updates.</p></div>
+    <div class="hiw-step" data-aos="fade-up" data-aos-delay="300"><div class="step-c"><span>04</span></div><span class="step-ico">🏁</span><div class="step-h">Drive Away Proud</div><p class="step-p">Collect a car that looks better than the day you bought it. Guaranteed.</p></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     BEFORE / AFTER — REALISTIC INTERACTIVE SLIDERS
+══════════════════════════════════════════════════════════ -->
+<section id="ba">
+  <div class="ba-tw">
+    <div class="eyebrow">Real Results</div>
+    <h2 class="sec-title">Our Work Speaks</h2>
+    <div class="sec-line"></div>
+    <p style="color:var(--muted);font-size:.85rem;font-family:var(--fc);font-style:italic;margin-top:-.4rem">Drag the divider to reveal the transformation — before &amp; after, side by side</p>
+  </div>
+  <div class="ba-grid">
+    <!-- Slider 1 -->
+    <div class="ba-slider" data-aos="fade-up" id="basl1">
+      <div class="ba-before">
+        <img src="https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=700&q=80&auto=format&fit=crop" alt="Before ceramic coating" loading="lazy"/>
+      </div>
+      <div class="ba-after" id="baaft1">
+        <img src="https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=700&q=80&auto=format&fit=crop" alt="After ceramic coating" loading="lazy"/>
+      </div>
+      <div class="ba-divider" id="badiv1"></div>
+      <div class="ba-handle" id="bahnd1"></div>
+      <div class="ba-label-b">Before</div>
+      <div class="ba-label-a">After</div>
+      <div class="ba-caption">Ceramic Coating — Mirror Finish</div>
+    </div>
+    <!-- Slider 2 -->
+    <div class="ba-slider" data-aos="fade-up" data-aos-delay="100" id="basl2">
+      <div class="ba-before">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format&fit=crop" alt="Before interior detailing" loading="lazy"/>
+      </div>
+      <div class="ba-after" id="baaft2">
+        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=700&q=80&auto=format&fit=crop" alt="After interior detailing" loading="lazy"/>
+      </div>
+      <div class="ba-divider" id="badiv2"></div>
+      <div class="ba-handle" id="bahnd2"></div>
+      <div class="ba-label-b">Before</div>
+      <div class="ba-label-a">After</div>
+      <div class="ba-caption">Interior Deep Clean — Like New</div>
+    </div>
+    <!-- Slider 3 -->
+    <div class="ba-slider" data-aos="fade-up" data-aos-delay="200" id="basl3">
+      <div class="ba-before">
+        <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=700&q=80&auto=format&fit=crop" alt="Before PPF" loading="lazy"/>
+      </div>
+      <div class="ba-after" id="baaft3">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=700&q=80&auto=format&fit=crop" alt="After PPF" loading="lazy"/>
+      </div>
+      <div class="ba-divider" id="badiv3"></div>
+      <div class="ba-handle" id="bahnd3"></div>
+      <div class="ba-label-b">Before</div>
+      <div class="ba-label-a">After</div>
+      <div class="ba-caption">PPF — Invisible Protection</div>
+    </div>
+  </div>
+</section>
+
+<!-- VEHICLE STATUS -->
+<section id="vstatus">
+  <div class="sec-ctr" data-aos="fade-up">
+    <div class="eyebrow">Live Tracking</div>
+    <h2 class="sec-title">Track Your Vehicle</h2>
+    <div class="sec-line"></div>
+    <p style="color:var(--muted);font-size:.85rem;max-width:500px;margin:0 auto;font-family:var(--fc);font-style:italic">Enter your Reference ID for live updates on your car's service progress. Full transparency, always.</p>
+  </div>
+  <div class="vs-wrap" data-aos="fade-up" data-aos-delay="100">
+    <div class="vs-row">
+      <input type="text" class="vs-in" id="vsIn" placeholder="Enter Reference ID — e.g. BBC-2024-001" autocomplete="off"/>
+      <button class="vs-btn" onclick="checkVS()"><i class="fas fa-search"></i> CHECK</button>
+    </div>
+    <p class="vs-hint">Reference ID is provided by BUBU CARWORLD when your vehicle is admitted. <strong>Call 082497 07032</strong> for help.</p>
+    <div id="vsLoad" style="display:none;text-align:center;padding:2.5rem">
+      <div style="width:42px;height:42px;border:2px solid rgba(201,168,76,.18);border-top-color:var(--gold);border-radius:50%;animation:wSpin .85s linear infinite;margin:0 auto 1.2rem"></div>
+      <p style="font-size:.76rem;color:var(--muted);letter-spacing:.22em">FETCHING STATUS...</p>
+    </div>
+    <div class="vres" id="vres">
+      <div class="vres-hd">
+        <div class="vres-name"><h3 id="vn">—</h3><p id="vv">—</p></div>
+        <div class="vs-badge" id="vb">—</div>
+      </div>
+      <div class="vres-meta">
+        <div class="vm"><label>Vehicle No.</label><span id="vno">—</span></div>
+        <div class="vm"><label>Service</label><span id="vsvc">—</span></div>
+        <div class="vm"><label>Reference ID</label><span id="vref">—</span></div>
+        <div class="vm"><label>Est. Completion</label><span id="veta">—</span></div>
+      </div>
+      <div class="vtl" id="vtl"></div>
+      <div class="vs-msg" id="vmsg"></div>
+    </div>
+    <div class="verr" id="verr">
+      <div class="verr-ic">🔍</div>
+      <h3>Reference ID Not Found</h3>
+      <p>Please check the ID and try again. Contact us at <strong style="color:var(--gold)">082497 07032</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="sec-ctr" data-aos="fade-up">
+    <div class="eyebrow">Client Reviews</div>
+    <h2 class="sec-title">What Angul Says</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="tc-card" data-aos="fade-up">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Got my Creta ceramic coated here. The finish is absolutely mirror-like — completely hydrophobic, dust just slides off. BUBU CARWORLD is the real deal. Professional team and worth every rupee."</p>
+      <div class="tc-auth"><div class="tc-av">R</div><div><div class="tc-name">Rakesh Panda</div><div class="tc-car">Hyundai Creta · Ceramic Coating</div></div></div>
+    </div>
+    <div class="tc-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"Best car detailing in Angul, no contest. My 5-year-old Swift looks brand new. They got into every corner. Interior smells amazing. I'm a customer for life!"</p>
+      <div class="tc-auth"><div class="tc-av">S</div><div><div class="tc-name">Suman Mishra</div><div class="tc-car">Maruti Swift · Full Detailing</div></div></div>
+    </div>
+    <div class="tc-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-txt">"PPF and ceramic coating done on my Nexon. Knowledgeable team, honest pricing, and exactly what was promised. The vehicle status tracking feature is brilliant!"</p>
+      <div class="tc-auth"><div class="tc-av">P</div><div><div class="tc-name">Pradyumna Das</div><div class="tc-car">Tata Nexon · PPF + Ceramic</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section id="enq">
+  <div class="enq-wrap">
+    <div class="ei" data-aos="fade-right">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="sec-title">Book Your Service Today</h2>
+      <div class="sec-line"></div>
+      <p>Ready to give your car the royal treatment it deserves? Fill the form and our team will call you within the hour to confirm your slot.</p>
+      <div class="cr"><div class="cic">📍</div><div><span class="cl">Address</span><span class="cv">Hemsurapada, Angul, Odisha 759122</span></div></div>
+      <div class="cr"><div class="cic">📞</div><div><span class="cl">Phone</span><span class="cv"><a href="tel:08249707032">082497 07032</a></span></div></div>
+      <div class="cr"><div class="cic">🕐</div><div><span class="cl">Hours</span><span class="cv">Open Daily · Closes 9 PM</span></div></div>
+      <div class="cr"><div class="cic">🌍</div><div><span class="cl">Areas Served</span><span class="cv">Angul &amp; Nearby Areas</span></div></div>
+      <div style="margin-top:1.8rem;border:1px solid var(--border);overflow:hidden">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7452!2d85.098!3d20.834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDUwJzAyLjQiTiA4NcKwMDUnNTIuOCJF!5e0!3m2!1sen!2sin!4v1" width="100%" height="190" style="border:0;filter:invert(.9) hue-rotate(180deg)" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+    <div data-aos="fade-left" data-aos-delay="100">
+      <form class="ef" id="enqForm" novalidate>
+        <div class="fr">
+          <div class="ff"><label>Full Name *</label><input type="text" name="name" placeholder="Your name" required/><div class="ferr"></div></div>
+          <div class="ff"><label>Mobile Number *</label><input type="tel" name="phone" placeholder="10-digit number" required/><div class="ferr"></div></div>
+        </div>
+        <div class="fr">
+          <div class="ff"><label>Vehicle Model *</label><input type="text" name="vehicle" placeholder="e.g. Maruti Swift" required/><div class="ferr"></div></div>
+          <div class="ff"><label>Vehicle Number</label><input type="text" name="regno" placeholder="OD-02-AB-1234" style="text-transform:uppercase"/></div>
+        </div>
+        <div class="ff">
+          <label>Service Required *</label>
+          <select name="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Car Wash (Basic / Premium / Foam)</option>
+            <option>Full Car Detailing</option>
+            <option>Ceramic Coating</option>
+            <option>Paint Protection Film (PPF)</option>
+            <option>Dent &amp; Scratch Repair</option>
+            <option>Interior Deep Cleaning</option>
+            <option>Engine Bay Cleaning</option>
+            <option>Underbody Anti-Rust Coating</option>
+            <option>Tyre &amp; Alloy Wheel Polish</option>
+            <option>Headlight Restoration</option>
+            <option>Glass Treatment &amp; Windshield Coating</option>
+            <option>Car Perfuming &amp; Sanitization</option>
+            <option>Multiple Services / Package</option>
+          </select>
+          <div class="ferr"></div>
+        </div>
+        <div class="ff">
+          <label>Message</label>
+          <textarea name="msg" placeholder="Tell us more about what you need..."></textarea>
+        </div>
+        <button type="submit" class="fsub" id="fsub">
+          <i class="fas fa-paper-plane"></i> &nbsp; Send Enquiry
+        </button>
+      </form>
+      <div class="fsok" id="fsok">
+        <div class="fsok-ic">✅</div>
+        <h3>Enquiry Received!</h3>
+        <p>Our team will call you within the hour. Open until 9 PM — visit us at Hemsurapada, Angul.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand">BUBU<em>.</em>CARWORLD</div>
+      <div class="ft-tag">Royal Treatment for Your Car</div>
+      <p class="ft-about">Angul's most trusted premium car care studio. Expert ceramic coating, PPF, detailing &amp; more — delivering results that build lasting trust.</p>
+      <div class="ft-soc">
+        <a href="#" class="fsc"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="fsc"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/918249707032" class="fsc"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:08249707032" class="fsc"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#hiw">How It Works</a></li>
+        <li><a href="#vstatus">Track Vehicle</a></li>
+        <li><a href="status.html">Status Page</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#services">Car Wash</a></li>
+        <li><a href="#services">Ceramic Coating</a></li>
+        <li><a href="#services">PPF</a></li>
+        <li><a href="#services">Interior Detailing</a></li>
+        <li><a href="#services">Dent &amp; Scratch Repair</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:08249707032"><i class="fas fa-phone" style="color:var(--gold);font-size:.65rem"></i> 082497 07032</a></li>
+        <li><a href="#enq"><i class="fas fa-map-marker-alt" style="color:var(--gold);font-size:.65rem"></i> Hemsurapada, Angul</a></li>
+        <li><a href="#enq"><i class="fas fa-clock" style="color:var(--gold);font-size:.65rem"></i> Open · Closes 9 PM</a></li>
+        <li><a href="https://wa.me/918249707032"><i class="fab fa-whatsapp" style="color:var(--gold);font-size:.65rem"></i> WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 BUBU CARWORLD. All rights reserved. | Hemsurapada, Angul, Odisha 759122</p>
+    <p>Built for Angul's roads &amp; its finest cars | <a href="#hero">Back to Top ↑</a></p>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="floats">
+  <a href="https://wa.me/918249707032?text=Hi%20BUBU%20CARWORLD%2C%20I%20want%20to%20book%20a%20car%20service" class="fb fb-wa" target="_blank">
+    <i class="fab fa-whatsapp" style="color:#fff;font-size:1.3rem"></i>
+    <span class="fbl">WhatsApp Us</span>
+  </a>
+  <a href="tel:08249707032" class="fb fb-call">
+    <i class="fas fa-phone" style="color:#fff;font-size:1.1rem"></i>
+    <span class="fbl">Call Now</span>
+  </a>
+  <button class="fb fb-top" id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+    <span class="fbl">Top</span>
+  </button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script type="module" src="script.js"></script>
+
+<!-- BEFORE/AFTER SLIDER SCRIPT (inline, no module needed) -->
+<script>
+(function(){
+  function initSlider(sliderEl, aftEl, divEl, hndEl){
+    if(!sliderEl||!aftEl||!divEl||!hndEl)return;
+    var pct=50;
+    function update(p){
+      pct=Math.min(Math.max(p,2),98);
+      aftEl.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';
+      divEl.style.left=pct+'%';
+      hndEl.style.left=pct+'%';
+    }
+    update(50);
+    function onMove(x){
+      var r=sliderEl.getBoundingClientRect();
+      var p=((x-r.left)/r.width)*100;
+      update(p);
+    }
+    sliderEl.addEventListener('mousedown',function(e){
+      e.preventDefault();
+      var mm=function(ev){onMove(ev.clientX)};
+      var mu=function(){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu)};
+      document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);
+      onMove(e.clientX);
+    });
+    sliderEl.addEventListener('touchstart',function(e){
+      var tm=function(ev){onMove(ev.touches[0].clientX)};
+      var te=function(){document.removeEventListener('touchmove',tm);document.removeEventListener('touchend',te)};
+      document.addEventListener('touchmove',tm,{passive:true});document.addEventListener('touchend',te);
+      onMove(e.touches[0].clientX);
+    },{passive:true});
+  }
+  initSlider(document.getElementById('basl1'),document.getElementById('baaft1'),document.getElementById('badiv1'),document.getElementById('bahnd1'));
+  initSlider(document.getElementById('basl2'),document.getElementById('baaft2'),document.getElementById('badiv2'),document.getElementById('bahnd2'));
+  initSlider(document.getElementById('basl3'),document.getElementById('baaft3'),document.getElementById('badiv3'),document.getElementById('bahnd3'));
+})();
+</script>
+</body>
+</html>

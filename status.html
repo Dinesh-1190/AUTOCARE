@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Track Your Vehicle — BUBU CARWORLD</title>
+  <meta name="description" content="Track your vehicle service status at BUBU CARWORLD, Angul Odisha. Enter your reference ID for live updates.">
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Status page — override body cursor */
+    body { cursor: auto; overflow-x: hidden; }
+  </style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- PARTICLES CANVAS (same royal particles as homepage) -->
+<canvas id="gp" style="position:fixed;inset:0;z-index:1;pointer-events:none"></canvas>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <svg class="preloader-wheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <circle cx="50" cy="50" r="45" stroke="#c9a84c" stroke-width="2" stroke-dasharray="8 4"/>
+    <circle cx="50" cy="50" r="30" stroke="#a01818" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <circle cx="50" cy="50" r="12" fill="rgba(201,168,76,0.2)" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="50" y1="5" x2="50" y2="38" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="50" y1="62" x2="50" y2="95" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="5" y1="50" x2="38" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+    <line x1="62" y1="50" x2="95" y2="50" stroke="#c9a84c" stroke-width="1.5"/>
+  </svg>
+  <div class="preloader-logo">BUBU CARWORLD</div>
+  <div class="preloader-sub">Vehicle · Status · Tracker</div>
+  <div class="preloader-bar-wrap"><div class="preloader-bar"></div></div>
+  <div class="preloader-pct" id="preloadPct">0%</div>
+</div>
+
+<!-- NAVBAR — same as homepage, fixed -->
+<nav id="nav">
+  <a href="index.html" class="nl">
+    BUBU<em>.</em>CARWORLD
+    <span class="nl-sub">Premium Auto Care · Angul</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#vstatus">Track Car</a></li>
+    <li><a href="index.html#enq">Contact</a></li>
+    <li><a href="index.html" class="nav-cta"><i class="fas fa-home"></i> Home</a></li>
+  </ul>
+  <button class="hmbg" id="hmbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE OVERLAY -->
+<div class="mob-ov" id="mobov"></div>
+
+<!-- MOBILE MENU -->
+<nav class="mob" id="mob">
+  <div class="mob-header">
+    <div class="mob-logo">BUBU<em>.</em>CARWORLD</div>
+  </div>
+  <div class="mob-links">
+    <a href="index.html"><i class="fas fa-home" style="color:var(--gold);width:18px"></i> Home</a>
+    <a href="index.html#about"><i class="fas fa-info-circle" style="color:var(--gold);width:18px"></i> About Us</a>
+    <a href="index.html#services"><i class="fas fa-star" style="color:var(--gold);width:18px"></i> Our Services</a>
+    <a href="index.html#enq"><i class="fas fa-calendar-check" style="color:var(--gold);width:18px"></i> Book Service</a>
+  </div>
+  <div class="mob-cta-wrap">
+    <a href="tel:08249707032" class="mob-cta"><i class="fas fa-phone"></i> &nbsp; 082497 07032</a>
+  </div>
+</nav>
+
+<!-- CARS ANIMATION LAYER -->
+<div class="cars-layer" id="carsLayer"></div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- MAIN CONTENT -->
+<div class="status-page-wrap">
+
+  <a href="index.html" class="status-page-back">
+    <i class="fas fa-arrow-left"></i> Back to BUBU CARWORLD
+  </a>
+
+  <div class="status-page-hero-text" data-aos="fade-up">
+    <div class="status-page-badge">
+      <span class="hero-badge-dot"></span>
+      Live Vehicle Tracking
+    </div>
+    <h1 class="status-page-title">Track Your Car</h1>
+    <p class="status-page-sub">Enter your Reference ID to see real-time updates on your car's service progress at BUBU CARWORLD, Angul.</p>
+  </div>
+
+  <div class="status-page-container" data-aos="fade-up" data-aos-delay="100">
+    <div class="status-page-card">
+
+      <label class="status-input-label" for="statusInput">
+        <i class="fas fa-hashtag" style="color:var(--gold)"></i> &nbsp; Your Reference ID
+      </label>
+
+      <div class="status-input-group">
+        <input type="text" class="status-input" id="statusInput"
+               placeholder="e.g. BBC-2024-001"
+               autocomplete="off"
+               autocapitalize="characters" />
+        <button class="status-btn" onclick="checkStatus()">
+          <i class="fas fa-search"></i> CHECK
+        </button>
+      </div>
+
+      <p class="status-hint">
+        Reference ID is given by our team when your car is admitted.
+        Contact us at <strong style="color:var(--gold)">082497 07032</strong> if you need help.
+      </p>
+
+      <!-- Loading -->
+      <div id="statusLoading" style="display:none;text-align:center;padding:2.5rem">
+        <div style="width:44px;height:44px;border:2px solid rgba(201,168,76,.18);border-top-color:var(--gold);border-radius:50%;animation:statusSpin .85s linear infinite;margin:0 auto 1.2rem"></div>
+        <p style="font-size:.76rem;color:var(--muted);letter-spacing:.24em;font-family:var(--fc);font-style:italic">FETCHING STATUS...</p>
+      </div>
+      <style>@keyframes statusSpin{to{transform:rotate(360deg)}}</style>
+
+      <!-- Result -->
+      <div class="status-result" id="statusResult">
+        <div class="status-result-header">
+          <div class="status-customer">
+            <h3 id="res-name">—</h3>
+            <p id="res-vehicle">—</p>
+          </div>
+          <div class="status-badge" id="res-badge">—</div>
+        </div>
+        <div class="status-vehicle-info">
+          <div class="status-info-item"><label>Vehicle Number</label><span id="res-number">—</span></div>
+          <div class="status-info-item"><label>Service</label><span id="res-service">—</span></div>
+          <div class="status-info-item"><label>Reference ID</label><span id="res-ref">—</span></div>
+          <div class="status-info-item"><label>Est. Completion</label><span id="res-eta">—</span></div>
+        </div>
+        <div class="status-timeline" id="res-timeline"></div>
+        <div class="status-message-box" id="res-message"></div>
+        <div style="margin-top:1.8rem;text-align:center">
+          <a href="tel:08249707032" class="btn-primary" style="display:inline-flex;text-decoration:none">
+            <i class="fas fa-phone"></i> Call Us · 082497 07032
+          </a>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="status-error" id="statusError">
+        <div class="status-error-icon">🔍</div>
+        <h3>Reference ID Not Found</h3>
+        <p>Double-check the ID and try again, or call us:<br>
+           <a href="tel:08249707032" style="color:var(--gold);font-size:1.1rem;font-weight:700">082497 07032</a>
+        </p>
+      </div>
+
+      <!-- Demo -->
+      <div class="example-ids">
+        <p>🧪 Test demo ID: <strong onclick="testDemo()">BBC-TEST-001</strong> (requires Firebase setup)</p>
+        <p>📍 BUBU CARWORLD · Hemsurapada, Angul, Odisha 759122</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /status-page-wrap -->
+
+<!-- FLOAT BUTTONS -->
+<div class="float-buttons">
+  <a href="https://wa.me/918249707032?text=Hi%20BUBU%20CARWORLD%2C%20I%20need%20help%20with%20my%20vehicle%20status"
+     class="float-btn float-whatsapp" target="_blank" data-label="WhatsApp Us">
+    <i class="fab fa-whatsapp" style="color:#fff;font-size:1.3rem"></i>
+  </a>
+  <a href="tel:08249707032" class="float-btn float-call" data-label="Call Now">
+    <i class="fas fa-phone" style="color:#fff;font-size:1.1rem"></i>
+  </a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script type="module">
+import { getVehicleStatus } from './firebase-config.js';
+
+// ── AOS ─────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  if (typeof AOS !== 'undefined') AOS.init({ duration:700, once:true, offset:40, easing:'ease-out-cubic' });
+});
+
+// ── PRELOADER ────────────────────────────────────────────────
+const preloader = document.getElementById('preloader');
+const preloadPct = document.getElementById('preloadPct');
+let pct = 0;
+const pctInt = setInterval(() => {
+  pct = Math.min(pct + Math.random() * 5 + 2, 99);
+  preloadPct.textContent = Math.floor(pct) + '%';
+}, 40);
+window.addEventListener('load', () => {
+  clearInterval(pctInt);
+  preloadPct.textContent = '100%';
+  setTimeout(() => preloader.classList.add('hidden'), 320);
+});
+
+// ── NAV SCROLL ───────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 50);
+}, { passive: true });
+
+// ── SCROLL PROGRESS ──────────────────────────────────────────
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const s = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  progressBar.style.width = (s * 100) + '%';
+}, { passive: true });
+
+// ── HAMBURGER ────────────────────────────────────────────────
+const hmbg = document.getElementById('hmbg');
+const mob  = document.getElementById('mob');
+const mobov = document.getElementById('mobov');
+function closeMob(){
+  hmbg.classList.remove('open');
+  mob.classList.remove('open');
+  mobov.classList.remove('open');
+  document.body.style.overflow='';
+}
+hmbg.addEventListener('click',()=>{
+  const open=mob.classList.contains('open');
+  if(open){closeMob();}else{
+    hmbg.classList.add('open');mob.classList.add('open');mobov.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+});
+mobov.addEventListener('click',closeMob);
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob));
+
+// ── ROYAL PARTICLES (same as homepage) ───────────────────────
+(function(){
+  const canvas=document.getElementById('gp');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[],stars=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  window.addEventListener('resize',resize,{passive:true});resize();
+  const TYPES=[
+    {color:'rgba(201,168,76,',count:60,speed:.35,minR:.3,maxR:1.8,drift:.4},
+    {color:'rgba(204,34,34,', count:22,speed:.22,minR:.25,maxR:1.2,drift:.25},
+    {color:'rgba(245,228,170,',count:28,speed:.16,minR:.2,maxR:.9,drift:.18},
+    {color:'rgba(245,244,220,',count:18,speed:.24,minR:.15,maxR:.65,drift:.12},
+  ];
+  class Particle{
+    constructor(cfg){this.cfg=cfg;this.reset(true)}
+    reset(init){
+      this.x=Math.random()*W;this.y=init?Math.random()*H:H+12;
+      this.r=Math.random()*(this.cfg.maxR-this.cfg.minR)+this.cfg.minR;
+      this.vx=(Math.random()-.5)*.32;this.vy=-(Math.random()*this.cfg.speed+.06);
+      this.life=0;this.maxL=Math.random()*300+100;
+      this.wx=Math.sin(Math.random()*Math.PI*2)*this.cfg.drift;
+      this.phase=Math.random()*Math.PI*2;
+    }
+    update(){
+      this.x+=this.vx+Math.sin(this.life*.016+this.phase)*this.wx;
+      this.y+=this.vy;this.life++;
+      if(this.y<-12||this.life>this.maxL)this.reset(false);
+    }
+    draw(){
+      const alpha=Math.sin((this.life/this.maxL)*Math.PI)*.5;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=this.cfg.color+alpha+')';ctx.fill();
+    }
+  }
+  TYPES.forEach(cfg=>{for(let i=0;i<cfg.count;i++)particles.push(new Particle(cfg))});
+  class ShootingStar{
+    constructor(){this.reset()}
+    reset(){
+      this.x=Math.random()*W*1.2-W*.1;this.y=Math.random()*H*.4;
+      this.len=Math.random()*80+40;this.speed=Math.random()*3.5+2;
+      this.ang=Math.PI/4+(Math.random()-.5)*.4;
+      this.life=0;this.maxL=50+Math.random()*40;
+      this.wait=Math.random()*500;this.waiting=true;
+    }
+    update(){
+      if(this.waiting){this.wait--;if(this.wait<=0)this.waiting=false;return;}
+      this.x+=Math.cos(this.ang)*this.speed;this.y+=Math.sin(this.ang)*this.speed;
+      this.life++;if(this.life>this.maxL)this.reset();
+    }
+    draw(){
+      if(this.waiting)return;
+      const alpha=Math.sin((this.life/this.maxL)*Math.PI)*.6;
+      const gx=ctx.createLinearGradient(this.x,this.y,this.x-Math.cos(this.ang)*this.len,this.y-Math.sin(this.ang)*this.len);
+      gx.addColorStop(0,`rgba(245,236,180,${alpha})`);gx.addColorStop(.3,`rgba(201,168,76,${alpha*.6})`);gx.addColorStop(1,'rgba(201,168,76,0)');
+      ctx.beginPath();ctx.moveTo(this.x,this.y);
+      ctx.lineTo(this.x-Math.cos(this.ang)*this.len,this.y-Math.sin(this.ang)*this.len);
+      ctx.strokeStyle=gx;ctx.lineWidth=.8+Math.sin((this.life/this.maxL)*Math.PI)*.8;ctx.stroke();
+      ctx.beginPath();ctx.arc(this.x,this.y,1,0,Math.PI*2);ctx.fillStyle=`rgba(255,246,200,${alpha})`;ctx.fill();
+    }
+  }
+  for(let i=0;i<4;i++)stars.push(new ShootingStar());
+  let orbAngle=0;
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    orbAngle+=.003;
+    const ox=W*.5+Math.cos(orbAngle)*W*.2,oy=H*.35+Math.sin(orbAngle*.7)*H*.1;
+    const grd=ctx.createRadialGradient(ox,oy,0,ox,oy,200);
+    grd.addColorStop(0,'rgba(201,168,76,.022)');grd.addColorStop(.5,'rgba(160,24,24,.01)');grd.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.beginPath();ctx.arc(ox,oy,200,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+    particles.forEach(p=>{p.update();p.draw()});
+    stars.forEach(s=>{s.update();s.draw()});
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ── CARS ANIMATION ───────────────────────────────────────────
+(function(){
+  const layer=document.getElementById('carsLayer');
+  if(!layer)return;
+  const carSVG=(w,color)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round(w*.38)}" viewBox="0 0 200 76" fill="${color}"><path d="M10,50 Q12,30 40,25 L75,18 Q95,10 115,18 L160,22 Q185,25 192,38 L196,50 Z"/><path d="M55,25 Q70,8 100,7 Q130,6 148,22 L55,25Z"/><circle cx="155" cy="53" r="14" fill="${color}"/><circle cx="155" cy="53" r="7" fill="rgba(0,0,0,0.5)"/><circle cx="47" cy="53" r="14" fill="${color}"/><circle cx="47" cy="53" r="7" fill="rgba(0,0,0,0.5)"/><path d="M75,24 L80,15 Q90,10 108,13 L128,23 Z" fill="rgba(0,0,0,0.4)"/><rect x="187" y="35" width="8" height="6" rx="2" fill="rgba(255,230,100,0.8)"/></svg>`;
+  [{color:'#c9a84c',top:'12%',dur:22,delay:0,dir:'right-to-left'},{color:'#a01818',top:'78%',dur:28,delay:7,dir:'left-to-right'},{color:'#555',top:'45%',dur:36,delay:14,dir:'right-to-left'},{color:'#8a7a3a',top:'28%',dur:44,delay:20,dir:'right-to-left'}].forEach(cfg=>{
+    const d=document.createElement('div');
+    d.classList.add('running-car',cfg.dir);
+    d.innerHTML=carSVG(110,cfg.color);
+    d.style.top=cfg.top;d.style.animationDuration=cfg.dur+'s';d.style.animationDelay=cfg.delay+'s';
+    layer.appendChild(d);
+  });
+})();
+
+// ── CONFETTI ─────────────────────────────────────────────────
+function launchConfetti(){
+  const container=document.getElementById('confettiContainer');
+  const colors=['#c9a84c','#f5e4a8','#a01818','#fff','#e03030','#e8c96a'];
+  for(let i=0;i<70;i++){
+    const piece=document.createElement('div');
+    piece.classList.add('confetti-piece');
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.top='-10px';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.borderRadius=Math.random()>.5?'50%':'2px';
+    piece.style.width=(4+Math.random()*6)+'px';
+    piece.style.height=(4+Math.random()*6)+'px';
+    piece.style.animationDelay=Math.random()*1.5+'s';
+    piece.style.animationDuration=(Math.random()*2+2.5)+'s';
+    container.appendChild(piece);
+    setTimeout(()=>piece.remove(),5000);
+  }
+}
+
+// ── STATUS CHECK ─────────────────────────────────────────────
+window.checkStatus = async function(){
+  const input=document.getElementById('statusInput').value.trim();
+  const loading=document.getElementById('statusLoading');
+  const result=document.getElementById('statusResult');
+  const error=document.getElementById('statusError');
+
+  if(!input){document.getElementById('statusInput').style.borderColor='var(--red3)';setTimeout(()=>document.getElementById('statusInput').style.borderColor='',1500);return;}
+
+  loading.style.display='block';
+  result.classList.remove('show');
+  error.classList.remove('show');
+
+  const res=await getVehicleStatus(input);
+  loading.style.display='none';
+
+  if(res.success){
+    const d=res.data;
+    document.getElementById('res-name').textContent=d.customerName||'—';
+    document.getElementById('res-vehicle').textContent=(d.vehicleModel||'')+(d.vehicleNumber?' · '+d.vehicleNumber:'');
+    document.getElementById('res-number').textContent=d.vehicleNumber||'—';
+    document.getElementById('res-service').textContent=d.serviceType||'—';
+    document.getElementById('res-ref').textContent=d.referenceId||input;
+    document.getElementById('res-eta').textContent=d.estimatedCompletion||'—';
+    document.getElementById('res-message').textContent=d.statusMessage||'';
+
+    const badge=document.getElementById('res-badge');
+    badge.className='status-badge '+(d.status||'received');
+    const labels={received:'● Received',in_progress:'● In Progress',quality_check:'● Quality Check',ready:'🎉 Ready!',delivered:'✓ Delivered'};
+    badge.textContent=labels[d.status]||d.status;
+    if(d.status==='ready')setTimeout(launchConfetti,400);
+
+    const tl=document.getElementById('res-timeline');
+    tl.innerHTML='';
+    (d.steps||[{step:'Vehicle Received',done:false,time:''},{step:'Service Started',done:false,time:''},{step:'Quality Check',done:false,time:''},{step:'Ready for Pickup',done:false,time:''}]).forEach((s,i)=>{
+      const statusOrder=['received','in_progress','quality_check','ready','delivered'];
+      const cIdx=statusOrder.indexOf(d.status);
+      const isCurrent=(i===cIdx)||(!s.done&&(d.steps||[]).slice(0,i).every(x=>x.done));
+      const div=document.createElement('div');
+      div.className='timeline-step '+(s.done?'done':'')+(isCurrent&&!s.done?' current':'');
+      div.innerHTML=`<div class="timeline-dot">${s.done?'✓':(isCurrent?'●':(i+1))}</div><div class="timeline-content"><h4>${s.step}</h4><span>${s.time||(s.done?'Completed':(isCurrent?'In Progress...':'Pending'))}</span></div>`;
+      tl.appendChild(div);
+    });
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  } else {
+    error.classList.add('show');
+  }
+};
+
+window.testDemo=function(){
+  document.getElementById('statusInput').value='BBC-TEST-001';
+  window.checkStatus();
+};
+
+document.getElementById('statusInput').addEventListener('keydown',e=>{if(e.key==='Enter')window.checkStatus();});
+</script>
+</body>
+</html>
